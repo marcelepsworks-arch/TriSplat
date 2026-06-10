@@ -52,3 +52,25 @@ El projecte s'ha de tenir en una ruta sense accents, p.ex.
 - Datasets a data/re10k i data/dl3dv.
 - Prova ràpida: `python -c "import src.main; print('OK')"`.
 - Inferència amb imatges pròpies: `python -m src.scripts.infer_custom_mesh --help`.
+
+# Com llançar l'aplicació (resum — detalls a RUN_LOCAL.md)
+
+1. Comprovació de l'entorn:
+   `.\.venv\Scripts\python.exe -c "import src.main; import torch; print('OK | CUDA:', torch.cuda.is_available())"`
+2. Posar fotos a una carpeta (p. ex. `data\prova_mobil\`), formats jpg/png/bmp/webp.
+3. Executar inferència des de l'arrel del projecte:
+
+   ```powershell
+   .\.venv\Scripts\python.exe -m src.scripts.infer_custom_mesh `
+     --image-dir data\prova_mobil `
+     --ckpt checkpoints\re10k_trisplat.ckpt `
+     --out-dir output\prova1 `
+     --num-views 3
+   ```
+
+4. Amb 6 GB de VRAM, començar amb `--num-views 2-3`. Mesh resultant a `--out-dir`
+   (obrir amb MeshLab/Blender/visor 3D de Windows).
+5. Fotos de mòbil: interior estàtic, moviment lateral 20-50 cm entre fotos,
+   superposició 70-80%, càmera 1x, el model retalla al centre a 224x224 (FOV ~60°).
+6. Si OOM: baixar `--num-views`. Si fallen extensions: `_build_all.bat` +
+   `_build_dgr.bat` (MSVC 14.39).
