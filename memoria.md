@@ -31,10 +31,21 @@ El projecte s'ha de tenir en una ruta sense accents, p.ex.
    `pip install -e` de: `submodules/diff-triangle-rasterization`,
    `submodules/simple-knn`, `src/model/encoder/backbone/croco/curope`.
    Veure `_build_all.bat`.
+6. 4a extensió no documentada al README, necessària per `import src.main`
+   (visualització), el fork de pixelSplat/mvsplat (retorna depth/opacity/
+   n_touched i usa `projmatrix_raw`):
+   `git clone --recursive https://github.com/dcharatan/diff-gaussian-rasterization-modified`
+   sota `submodules/` i `pip install -e` (compila net, sense pegats).
+   La inferència `infer_custom_mesh` NO la necessita.
 
 ## Pegats de codi per Windows
 - `cuda_rasterizer/forward.cu`: afegit `typedef unsigned int uint;` sota `#ifdef _WIN32`
   (el tipus `uint` és de Linux i no existeix a MSVC).
+
+## Pesos i checkpoints (descarregats)
+- `pretrained_weights/pi3.safetensors` (3.66 GB)
+- `pretrained_weights/omnidata_dpt_normal_v2.ckpt` (1.86 GB)
+- `checkpoints/re10k_trisplat.ckpt` (4.19 GB)
 
 ## Notes
 - Cal descarregar pesos inicials i checkpoints manualment (veure README).
