@@ -24,6 +24,9 @@
  #include "auxiliary.h"
  #include <cooperative_groups.h>
  #include <cooperative_groups/reduce.h>
+ #ifdef _WIN32
+ typedef unsigned int uint;
+ #endif
  namespace cg = cooperative_groups;
  
  
