@@ -355,7 +355,7 @@
 	 }
  
 	   
-	 if (distance_points > 1600 or distance_points < 1 or dist > -1) {
+	 if (distance_points > 1600 || distance_points < 1 || dist > -1) {
 		 radii[idx] = 0;
 		 tiles_touched[idx] = 0;
 		 scaling[idx] = 0.0f;
